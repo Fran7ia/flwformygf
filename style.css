@@ -712,6 +712,10 @@ body {
                 opacity 0.7s ease;
 }
 
+
+#replay-btn {
+    display: none !important;
+}
 .envelope-ribbon-h,
 .envelope-ribbon-v {
     transition: opacity 0.8s ease;
