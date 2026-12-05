@@ -720,3 +720,7 @@ body {
 .envelope-ribbon-v {
     transition: opacity 0.8s ease;
 }
+
+.loader-text {
+  dipslay: none !important;
+}
