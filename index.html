@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para Ti · Lirios y Tulipanes Rosa</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M32 50S12 37 12 24a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 13-20 26-20 26z' fill='%23e82b72'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Un ramo digital interactivo de lirios y tulipanes rosa emergiendo de una carta."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Lienzo WebGL principal sobre fondo negro puro -->
+  <canvas id="gl" aria-label="Ramo digital 3D interactivo de lirios rosa y tulipanes rosa"></canvas>
+
+  <!-- Indicador sutil de carga -->
+  <div id="loader" class="loader" aria-live="polite">
+    <span class="loader-dot" aria-hidden="true"></span>
+    <span class="loader-text">Preparando tus flores…</span>
+  </div>
+
+  <!-- Portal de Entrada: Sobre de lujo interactivo -->
+  <main id="envelope-stage" class="envelope-stage" aria-label="Carta interactiva">
+    <div class="envelope-ambient-glow" aria-hidden="true"></div>
+
+    <div class="envelope-wrapper">
+      <!-- Mensaje claro y elegante ARRIBA del sobre -->
+      <div class="envelope-top-prompt">
+        <div class="prompt-ornament-row" aria-hidden="true">
+          <span class="prompt-line"></span>
+          <span class="prompt-star">✦</span>
+          <span class="prompt-line"></span>
+        </div>
+        <p class="envelope-prompt-title">Toca para abrir</p>
+        <span class="prompt-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M12 5v13m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+
+      <button
+        id="envelope-btn"
+        class="envelope"
+        type="button"
+        aria-label="Toca para abrir la carta y descubrir el ramo de lirios y tulipanes rosa"
+      >
+        <!-- Resplandor y sombra base del sobre -->
+        <span class="envelope-back" aria-hidden="true">
+          <span class="envelope-paper-texture"></span>
+        </span>
+
+        <!-- Forro interior satinado con filigrana botánica -->
+        <span class="envelope-lining" aria-hidden="true">
+          <svg class="lining-watermark" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+            <path d="M100 16 C112 36, 134 42, 148 56 C126 60, 112 72, 100 94 C88 72, 74 60, 52 56 C66 42, 88 36, 100 16 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.28" />
+            <circle cx="100" cy="56" r="24" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.24" />
+          </svg>
+        </span>
+
+        <!-- Tarjeta luminosa interior que emerge al abrir -->
+        <span class="envelope-card" aria-hidden="true">
+          <span class="card-inner-frame">
+            <span class="card-flourish">✦ ❦ ✦</span>
+            <span class="card-label">Para ti</span>
+            <span class="card-divider"></span>
+            <span class="card-sub">Con todo mi amor</span>
+          </span>
+        </span>
+
+        <!-- Pliegues frontales texturizados con bordes dorados/rosados -->
+        <span class="envelope-pocket-left" aria-hidden="true"></span>
+        <span class="envelope-pocket-right" aria-hidden="true"></span>
+        <span class="envelope-pocket-bottom" aria-hidden="true">
+          <svg class="pocket-filigree" viewBox="0 0 360 240" preserveAspectRatio="none">
+            <path d="M18 222 L180 118 L342 222" fill="none" stroke="rgba(248, 198, 218, 0.34)" stroke-width="1.2" />
+            <path d="M32 226 L180 128 L328 226" fill="none" stroke="rgba(248, 198, 218, 0.14)" stroke-width="0.8" />
+          </svg>
+        </span>
+
+        <!-- Marco dorado/rosa metálico y esquinas ornamentales -->
+        <svg class="envelope-foil-frame" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="8" y="8" width="344" height="224" rx="11" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.15" opacity="0.68" />
+          <rect x="13" y="13" width="334" height="214" rx="8" fill="none" stroke="url(#roseGoldGrad)" stroke-width="0.55" opacity="0.34" />
+          <!-- Filigrana en esquinas -->
+          <path d="M16 34 C16 20, 20 16, 34 16 M16 26 L26 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" opacity="0.72" />
+          <path d="M344 34 C344 20, 340 16, 326 16 M344 26 L334 16" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" opacity="0.72" />
+          <path d="M16 206 C16 220, 20 224, 34 224 M16 214 L26 224" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" opacity="0.72" />
+          <path d="M344 206 C344 220, 340 224, 326 224 M344 214 L334 224" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" opacity="0.72" />
+          <defs>
+            <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffdce9" />
+              <stop offset="45%" stop-color="#e89cb8" />
+              <stop offset="100%" stop-color="#f7d0df" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Cinta satinada rosa-oro -->
+        <span class="envelope-ribbon-h" aria-hidden="true"></span>
+        <span class="envelope-ribbon-v" aria-hidden="true"></span>
+
+        <!-- Solapa superior animada en 3D con detalle de doble costura -->
+        <span class="envelope-flap" aria-hidden="true">
+          <svg class="flap-filigree" viewBox="0 0 360 150" preserveAspectRatio="none">
+            <path d="M10 4 L180 132 L350 4" fill="none" stroke="rgba(255, 208, 226, 0.42)" stroke-width="1.2" />
+            <path d="M24 4 L180 120 L336 4" fill="none" stroke="rgba(255, 208, 226, 0.16)" stroke-width="0.8" stroke-dasharray="3 3" />
+          </svg>
+        </span>
+
+        <!-- Sello de lacre orgánico esculpido -->
+        <span class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 80 80" class="wax-seal-svg" focusable="false">
+            <defs>
+              <radialGradient id="waxGrad" cx="34%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#ff8bbd" />
+                <stop offset="48%" stop-color="#d61a60" />
+                <stop offset="88%" stop-color="#7c0a36" />
+                <stop offset="100%" stop-color="#4e0420" />
+              </radialGradient>
+              <linearGradient id="waxRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd9e8" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#8c0d3d" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+            <!-- Silueta orgánica ondulada de lacre derretido -->
+            <path
+              d="M40 4 C47 4, 52 7, 58 9 C64 11, 69 16, 72 23 C75 29, 77 35, 76 42 C75 49, 73 56, 68 62 C63 68, 56 72, 49 75 C42 77, 35 77, 29 74 C22 71, 15 67, 11 61 C6 55, 4 47, 4 39 C4 32, 6 24, 11 18 C16 12, 22 8, 29 6 C33 4.5, 36.5 4, 40 4 Z"
+              fill="url(#waxGrad)"
+              stroke="url(#waxRim)"
+              stroke-width="1.3"
+            />
+            <!-- Anillo interior grabado -->
+            <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(255, 224, 236, 0.36)" stroke-width="1.4" />
+            <circle cx="40" cy="40" r="20.5" fill="none" stroke="rgba(90, 4, 34, 0.55)" stroke-width="1.1" />
+            <!-- Emblema floral + corazón grabado -->
+            <path
+              d="M40 53 C40 53, 25 43.5, 25 33.8 C25 28.5, 29.2 24.8, 34 24.8 C36.9 24.8, 38.9 26.2, 40 28.2 C41.1 26.2, 43.1 24.8, 46 24.8 C50.8 24.8, 55 28.5, 55 33.8 C55 43.5, 40 53, 40 53 Z"
+              fill="rgba(255, 232, 242, 0.16)"
+              stroke="#ffe9f2"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M40 21 v4 M33 22 l2 3 M47 22 l-2 3" stroke="#ffd8e8" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Interfaz posterior a la apertura del sobre -->
+  <section id="bouquet-ui" class="bouquet-ui" aria-hidden="true">
+    <header class="top-controls">
+      <p id="interaction-hint" class="interaction-hint"></p>
+      <div class="control-actions">
+        <button id="reset-view-btn" class="icon-btn" type="button" title="Centrar ramo" aria-label="Centrar vista del ramo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5V2L8 6l4 4V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z" />
+          </svg>
+          <span>Centrar</span>
+        </button>
+        <button id="replay-btn" class="icon-btn" type="button" title="Volver a abrir el sobre" aria-label="Volver al sobre">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm0 2v.4l8 5.1 8-5.1V8l-8 5-8-5z" />
+          </svg>
+          <span>Sobre</span>
+        </button>
+      </div>
+    </header>
+
+    <footer class="quote-container">
+      <blockquote class="love-quote">
+        “Voy a dejar de amarte cuando estas flores marchiten”
+      </blockquote>
+    </footer>
+  </section>
+
+  <!-- Aviso elegante en caso de error de carga -->
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
